@@ -229,7 +229,7 @@ export class App implements OnInit {
   private handleError(err: unknown, fallback: string): void {
     if (err instanceof HttpErrorResponse && err.status === 0) {
       this.errorMessage.set(
-        "Impossible de joindre l'API (http://localhost:8080). Vérifiez que le backend est démarré.",
+        "Impossible de joindre l'API. Vérifiez votre connexion ou réessayez plus tard.",
       );
       return;
     }

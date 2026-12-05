@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
+import { environment } from '../../environments/environment';
 import { CreateTodoPayload, Todo, UpdateTodoPayload } from '../models/todo.model';
 
 @Injectable({
@@ -9,7 +10,7 @@ import { CreateTodoPayload, Todo, UpdateTodoPayload } from '../models/todo.model
 })
 export class TodoService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/v1/todos';
+  private readonly baseUrl = `${environment.apiUrl}/todos`;
 
   getAll(completed?: boolean): Observable<Todo[]> {
     let params = new HttpParams();
