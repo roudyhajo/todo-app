@@ -1,0 +1,115 @@
+<article
+  class="todo-item"
+  [class.is-completed]="todo().completed"
+  [class.is-busy]="busy()"
+  [class.is-editing]="isEditing()"
+  [style.--item-accent]="colorOption().hex"
+>
+  <span class="accent-bar" aria-hidden="true"></span>
+
+  @if (!isEditing()) {
+    <button
+      type="button"
+      class="checkbox"
+      [class.checked]="todo().completed"
+      [disabled]="busy()"
+      [attr.aria-label]="todo().completed ? 'Marquer comme non terminée' : 'Marquer comme terminée'"
+      [attr.aria-pressed]="todo().completed"
+      (click)="onToggle()"
+    >
+      @if (todo().completed) {
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+          <path
+            d="M3.5 8.5L6.5 11.5L12.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      }
+    </button>
+
+    <div class="content" (dblclick)="startEdit()">
+      <p class="text">{{ todo().text }}</p>
+      <div class="meta">
+        <span class="color-tag">
+          <span class="color-dot" aria-hidden="true"></span>
+          {{ colorOption().label }}
+        </span>
+        @if (todo().date) {
+          <span class="sep" aria-hidden="true">·</span>
+          <time [attr.datetime]="todo().date">
+            {{ todo().date | date: 'd MMM yyyy, HH:mm' }}
+          </time>
+        }
+      </div>
+    </div>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="icon-btn"
+        [disabled]="busy()"
+        aria-label="Modifier la tâche"
+        title="Modifier"
+        (click)="startEdit()"
+      >
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M13.8 3.6a1.8 1.8 0 0 1 2.6 2.6L7.3 15.3l-3.7 1 1-3.7 9.2-9z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="icon-btn danger"
+        [disabled]="busy()"
+        aria-label="Supprimer la tâche"
+        title="Supprimer"
+        (click)="onDelete()"
+      >
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5m-6.5 0 .7 10a1.5 1.5 0 0 0 1.5 1.4h4.6a1.5 1.5 0 0 0 1.5-1.4l.7-10" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  } @else {
+    <form class="edit-form" (ngSubmit)="submitEdit()">
+      <input
+        #editInput
+        type="text"
+        class="edit-input"
+        name="editText"
+        [ngModel]="editText()"
+        (ngModelChange)="editText.set($event)"
+        (keydown.escape)="cancelEdit()"
+        placeholder="Intitulé de la tâche"
+        autocomplete="off"
+        required
+      />
+
+      <div class="edit-footer">
+        <div class="color-picker" role="radiogroup" aria-label="Couleur de la tâche">
+          @for (c of colors; track c.value) {
+            <button
+              type="button"
+              class="swatch"
+              [class.selected]="editColor() === c.value"
+              [style.--swatch]="c.hex"
+              [attr.aria-label]="c.label"
+              [attr.aria-checked]="editColor() === c.value"
+              role="radio"
+              [title]="c.label"
+              (click)="editColor.set(c.value)"
+            ></button>
+          }
+        </div>
+
+        <div class="edit-actions">
+          <button type="button" class="btn-ghost" (click)="cancelEdit()">Annuler</button>
+          <button type="submit" class="btn-save" [disabled]="!editText().trim()">Enregistrer</button>
+        </div>
+      </div>
+    </form>
+  }
+</article>

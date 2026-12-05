@@ -1,0 +1,222 @@
+.todo-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.9rem 1rem 0.9rem 1.15rem;
+  background: var(--bg-surface);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+
+  &:hover {
+    background-color: #fafbfc;
+
+    .actions {
+      opacity: 1;
+    }
+  }
+
+  &:focus-within .actions {
+    opacity: 1;
+  }
+
+  &.is-busy {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &.is-completed {
+    .accent-bar {
+      opacity: 0.3;
+    }
+
+    .text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+  }
+}
+
+.accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--item-accent, #64748b);
+  transition: opacity 0.15s ease;
+}
+
+.checkbox {
+  flex: none;
+  margin-top: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.75px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+
+  &:hover {
+    border-color: var(--item-accent, var(--accent));
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &.checked {
+    border-color: var(--item-accent, var(--accent));
+    background-color: var(--item-accent, var(--accent));
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  cursor: default;
+}
+
+.text {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.color-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.color-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--item-accent, #64748b);
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+  }
+
+  &.danger:hover {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+  }
+}
+
+.edit-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.94rem;
+  color: var(--text-primary);
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+}
+
+.edit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-ghost,
+.btn-save {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+
+  &:hover {
+    background: var(--bg-subtle);
+  }
+}
+
+.btn-save {
+  background: var(--accent);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
