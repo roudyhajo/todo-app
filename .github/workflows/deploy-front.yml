@@ -45,5 +45,8 @@ jobs:
 
       - name: Trigger Komodo Redeploy
         run: |
-          curl -fsS -X POST "${{ secrets.KOMODO_WEBHOOK_URL }}" \
-            -H "Content-Type: application/json"
+          curl -fsS -X POST "https://komodo.roudyhajo.fr/execute" \
+            -H "Content-Type: application/json" \
+            -H "X-Api-Key: ${{ secrets.KOMODO_API_KEY }}" \
+            -H "X-Api-Secret: ${{ secrets.KOMODO_API_SECRET }}" \
+            -d '{"type": "DeployStack", "params": {"stack": "todo-stack"}}'
